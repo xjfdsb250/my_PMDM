@@ -1,0 +1,11 @@
+python sample_for_pdb.py --pdb_path ./test_data/4yzm_pocket_ligH12A.pdb --ckpt ./checkpoints/PMDM_500.pt  --cuda 0 --sdf_path ./test_data/4yzm_ligand.mol2
+
+#/project/PMDM mol环境下
+torchrun --nproc_per_node=2 generate_by_PMDM.py --id 102 --protein "./test_data/4yzm_protein.pdb" --pocket_file "./test_data/4yzm_pocket_ligH12A.pdb" --method "pmdm" --number 10 --multi_gpu
+
+#直接使用镜像运行
+docker run -it --rm --gpus all pmdm:1.0 torchrun --nproc_per_node=2 generate_by_PMDM.py --id 102 --protein "./test_data/4yzm_protein.pdb" --pocket_file "./test_data/4yzm_pocket_ligH12A.pdb" --method "pmdm" --number 10 --multi_gpu
+
+#基于镜像创建容器后运行
+docker create -it --name generate --gpus all $NAME pmdm:1.0
+docker exec -w /project/PMDM $NAME /opt/miniconda3/envs/mol/bin/torchrun --nproc_per_node=2 generate_by_PMDM.py --id 102 --protein "./test_data/4yzm_protein.pdb" --pocket_file "./test_data/4yzm_pocket_ligH12A.pdb" --method "pmdm" --number 10 --multi_gpu
